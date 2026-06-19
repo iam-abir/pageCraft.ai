@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loading...</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Inter', sans-serif; }
+
+  /* PageCraft top bar */
+  #pc-bar { position: fixed; top: 0; left: 0; right: 0; z-index: 9999; display: flex; align-items: center; justify-content: space-between; padding: 8px 16px; background: linear-gradient(90deg, #1a0533, #0d0d1f); border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .pc-logo { display: flex; align-items: center; gap: 6px; text-decoration: none; }
+  .pc-logo-icon { width: 22px; height: 22px; border-radius: 5px; background: linear-gradient(135deg, #8b5cf6, #6d28d9); display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: white; }
+  .pc-logo-text { font-size: 12px; color: #9ca3af; }
+  .pc-logo-text span { color: #a78bfa; }
+  .pc-actions { display: flex; gap: 8px; }
+  .pc-btn { font-size: 12px; font-family: 'Inter', sans-serif; padding: 5px 12px; border-radius: 999px; border: none; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; transition: all 0.15s; }
+  .pc-btn-ghost { background: rgba(255,255,255,0.08); color: #fff; }
+  .pc-btn-ghost:hover { background: rgba(255,255,255,0.15); }
+  .pc-btn-primary { background: #7c3aed; color: #fff; }
+  .pc-btn-primary:hover { background: #6d28d9; }
+
+  /* Generated site */
+  #site-root { padding-top: 40px; }
+  .site { min-height: 100vh; }
+
+  /* Hero */
+  .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 80px 24px; position: relative; overflow: hidden; }
+  .hero-blob { position: absolute; top: 20%; left: 50%; transform: translate(-50%, -50%); width: 600px; height: 600px; border-radius: 50%; pointer-events: none; }
+  .hero-pill { display: inline-flex; align-items: center; border-radius: 999px; padding: 6px 18px; font-size: 12px; margin-bottom: 28px; letter-spacing: 0.05em; }
+  .hero-h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.5rem, 6vw, 5rem); font-weight: 800; line-height: 1.1; margin-bottom: 24px; max-width: 800px; }
+  .hero-sub { font-size: 1.1rem; max-width: 500px; line-height: 1.7; margin-bottom: 40px; }
+  .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+  .btn-primary { padding: 14px 32px; border-radius: 12px; font-weight: 600; font-size: 15px; text-decoration: none; display: inline-block; transition: opacity 0.2s; border: none; cursor: pointer; font-family: 'Inter', sans-serif; color: #fff; }
+  .btn-primary:hover { opacity: 0.85; }
+  .btn-secondary { padding: 14px 32px; border-radius: 12px; font-weight: 500; font-size: 15px; text-decoration: none; background: transparent; border: 1px solid rgba(255,255,255,0.2); color: inherit; }
+  .hero-cta-sub { margin-top: 16px; font-size: 13px; opacity: 0.4; }
+
+  /* About */
+  .about { padding: 100px 24px; max-width: 1000px; margin: 0 auto; }
+  .about-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 60px; align-items: center; }
+  .section-eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 16px; }
+  .section-h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 700; line-height: 1.2; margin-bottom: 24px; }
+  .about-text { opacity: 0.7; line-height: 1.8; font-size: 16px; }
+  .testimonial-card { border-radius: 20px; padding: 36px; }
+  .quote-icon { font-size: 36px; margin-bottom: 16px; }
+  .quote-text { font-size: 17px; font-style: italic; line-height: 1.6; opacity: 0.85; margin-bottom: 20px; }
+  .quote-author { display: flex; align-items: center; gap: 12px; }
+  .author-avatar { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 16px; color: #fff; }
+  .author-name { font-weight: 600; font-size: 14px; }
+  .author-role { opacity: 0.5; font-size: 12px; }
+
+  /* Services */
+  .services { padding: 80px 24px; }
+  .services-inner { max-width: 1000px; margin: 0 auto; }
+  .services-header { text-align: center; margin-bottom: 52px; }
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
+  .service-card { border-radius: 16px; padding: 28px 24px; transition: transform 0.2s; cursor: default; }
+  .service-card:hover { transform: translateY(-4px); }
+  .service-icon { font-size: 32px; margin-bottom: 14px; }
+  .service-name { font-weight: 600; font-size: 16px; margin-bottom: 8px; }
+  .service-desc { font-size: 14px; line-height: 1.6; opacity: 0.6; }
+
+  /* CTA band */
+  .cta-band { padding: 80px 24px; text-align: center; }
+  .cta-band h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 700; margin-bottom: 16px; }
+  .cta-band p { opacity: 0.6; margin-bottom: 36px; font-size: 16px; }
+
+  /* Contact */
+  .contact { padding: 80px 24px; }
+  .contact-inner { max-width: 800px; margin: 0 auto; }
+  .contact-header { text-align: center; margin-bottom: 48px; }
+  .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+  .contact-card { border-radius: 14px; padding: 22px; text-align: center; }
+  .contact-icon { font-size: 24px; margin-bottom: 10px; }
+  .contact-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; opacity: 0.5; }
+  .contact-value { font-size: 13px; opacity: 0.85; line-height: 1.5; }
+
+  /* Footer */
+  footer { padding: 28px 24px; text-align: center; font-size: 13px; opacity: 0.5; }
+  footer a { text-decoration: none; }
+  footer p + p { margin-top: 6px; font-size: 11px; }
+
+  /* Loading state */
+  #loading { display: flex; align-items: center; justify-content: center; min-height: 100vh; background: #0a0a0f; color: #fff; flex-direction: column; gap: 16px; font-family: 'Inter', sans-serif; }
+
+  /* Error state */
+  #error-state { display: none; min-height: 100vh; background: #0a0a0f; color: #fff; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 40px; font-family: 'Inter', sans-serif; }
+  #error-state h2 { font-size: 24px; margin-bottom: 12px; }
+  #error-state p { color: #9ca3af; margin-bottom: 24px; }
+  #error-state a { background: #7c3aed; color: #fff; padding: 10px 24px; border-radius: 10px; text-decoration: none; font-size: 14px; }
+</style>
+</head>
+<body>
+
+<!-- PageCraft bar -->
+<div id="pc-bar">
+  <a href="/" class="pc-logo">
+    <div class="pc-logo-icon">P</div>
+    <span class="pc-logo-text">Made with <span>PageCraft AI</span></span>
+  </a>
+  <div class="pc-actions">
+    <button class="pc-btn pc-btn-ghost" id="copy-btn" onclick="copyLink()">🔗 Copy link</button>
+    <a href="/" class="pc-btn pc-btn-primary">Build yours →</a>
+  </div>
+</div>
+
+<div id="loading">
+  <div style="font-size:32px">✦</div>
+  <p style="font-size:15px">Loading your website...</p>
+</div>
+
+<div id="error-state">
+  <div style="font-size:48px;margin-bottom:16px">🔍</div>
+  <h2>Site not found</h2>
+  <p>This site may have expired or the link is incorrect.</p>
+  <a href="/">Generate a new website →</a>
+</div>
+
+<div id="site-root" style="display:none"></div>
+
+<script>
+function copyLink() {
+  navigator.clipboard.writeText(window.location.href).then(() => {
+    const btn = document.getElementById('copy-btn');
+    btn.textContent = '✓ Copied!';
+    setTimeout(() => btn.textContent = '🔗 Copy link', 2000);
+  });
+}
+
+function hexToRgb(hex) {
+  hex = hex || '#7c3aed';
+  if (hex.length === 4) hex = '#' + hex[1]+hex[1]+hex[2]+hex[2]+hex[3]+hex[3];
+  const r = parseInt(hex.slice(1,3),16), g = parseInt(hex.slice(3,5),16), b = parseInt(hex.slice(5,7),16);
+  return `${r},${g},${b}`;
+}
+
+function renderSite(s) {
+  const c = s.colorScheme || {};
+  const primary = c.primary || '#7c3aed';
+  const secondary = c.secondary || '#4f46e5';
+  const bg = c.bg || '#0f0f1a';
+  const text = c.text || '#ffffff';
+  const pRgb = hexToRgb(primary);
+  const sRgb = hexToRgb(secondary);
+  const bgRgb = hexToRgb(bg);
+
+  document.title = (s.seo && s.seo.title) || s.businessName || 'PageCraft AI';
+  if (s.seo && s.seo.description) {
+    const meta = document.createElement('meta'); meta.name='description'; meta.content=s.seo.description;
+    document.head.appendChild(meta);
+  }
+
+  const root = document.getElementById('site-root');
+  root.innerHTML = `
+  <div class="site" style="background:${bg};color:${text}">
+    <!-- HERO -->
+    <section class="hero" style="background:linear-gradient(135deg,${bg} 0%,rgba(${pRgb},0.12) 50%,${bg} 100%)">
+      <div class="hero-blob" style="background:radial-gradient(circle,rgba(${pRgb},0.12) 0%,transparent 70%)"></div>
+      <div class="hero-pill" style="background:rgba(${pRgb},0.15);border:1px solid rgba(${pRgb},0.3);color:${primary}">
+        ${s.tagline || ''}
+      </div>
+      <h1 class="hero-h1" style="background:linear-gradient(135deg,${text} 0%,${primary} 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">
+        ${s.heroHeadline || s.businessName}
+      </h1>
+      <p class="hero-sub" style="opacity:0.7">${s.heroSubtext || ''}</p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn-primary" style="background:linear-gradient(135deg,${primary},${secondary})">${s.ctaText || 'Get in touch'}</a>
+        <a href="#about" class="btn-secondary" style="border-color:rgba(${pRgb},0.3)">Learn more</a>
+      </div>
+      <p class="hero-cta-sub">${s.ctaSubtext || ''}</p>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="about">
+      <div class="about-grid">
+        <div>
+          <div class="section-eyebrow" style="color:${primary}">About us</div>
+          <h2 class="section-h2">${s.businessName}</h2>
+          <p class="about-text">${s.about || ''}</p>
+        </div>
+        <div class="testimonial-card" style="background:rgba(${pRgb},0.06);border:1px solid rgba(${pRgb},0.15)">
+          <div class="quote-icon">✦</div>
+          <p class="quote-text">"${s.testimonial?.quote || ''}"</p>
+          <div class="quote-author">
+            <div class="author-avatar" style="background:linear-gradient(135deg,${primary},${secondary})">${(s.testimonial?.author||'A')[0]}</div>
+            <div>
+              <div class="author-name">${s.testimonial?.author || ''}</div>
+              <div class="author-role">${s.testimonial?.role || ''}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="services" style="background:rgba(${pRgb},0.04)">
+      <div class="services-inner">
+        <div class="services-header">
+          <div class="section-eyebrow" style="color:${primary}">What we offer</div>
+          <h2 class="section-h2">Our services</h2>
+        </div>
+        <div class="services-grid">
+          ${(s.services||[]).map(svc => `
+          <div class="service-card" style="background:rgba(${bgRgb},0.9);border:1px solid rgba(${pRgb},0.15)">
+            <div class="service-icon">${svc.icon||'✦'}</div>
+            <div class="service-name">${svc.name}</div>
+            <div class="service-desc">${svc.description}</div>
+          </div>`).join('')}
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA BAND -->
+    <section class="cta-band" style="background:linear-gradient(135deg,rgba(${pRgb},0.12),rgba(${sRgb},0.08))">
+      <h2>Ready to get started?</h2>
+      <p>${s.ctaSubtext || ''}</p>
+      <a href="#contact" class="btn-primary" style="background:linear-gradient(135deg,${primary},${secondary})">${s.ctaText || 'Contact us'}</a>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="contact">
+      <div class="contact-inner">
+        <div class="contact-header">
+          <div class="section-eyebrow" style="color:${primary}">Get in touch</div>
+          <h2 class="section-h2">Contact us</h2>
+        </div>
+        <div class="contact-grid">
+          ${[
+            {icon:'📞',label:'Phone',val:s.contactInfo?.phone},
+            {icon:'📧',label:'Email',val:s.contactInfo?.email},
+            {icon:'📍',label:'Address',val:s.contactInfo?.address},
+            {icon:'🕐',label:'Hours',val:s.contactInfo?.hours},
+          ].map(i=>`
+          <div class="contact-card" style="background:rgba(${pRgb},0.06);border:1px solid rgba(${pRgb},0.12)">
+            <div class="contact-icon">${i.icon}</div>
+            <div class="contact-label">${i.label}</div>
+            <div class="contact-value">${i.val||'—'}</div>
+          </div>`).join('')}
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer style="border-top:1px solid rgba(${pRgb},0.15)">
+      <p>© ${new Date().getFullYear()} ${s.businessName}. All rights reserved.</p>
+      <p>Built with <a href="/" style="color:${primary}">PageCraft AI</a></p>
+    </footer>
+  </div>`;
+
+  root.style.display = 'block';
+  document.getElementById('loading').style.display = 'none';
+}
+
+// Extract ID from URL: /site/XXXX
+const siteId = window.location.pathname.split('/').pop();
+
+fetch(`/api/sites/${siteId}`)
+  .then(r => { if (!r.ok) throw new Error('not found'); return r.json(); })
+  .then(renderSite)
+  .catch(() => {
+    document.getElementById('loading').style.display = 'none';
+    document.getElementById('error-state').style.display = 'flex';
+  });
+</script>
+</body>
+</html>

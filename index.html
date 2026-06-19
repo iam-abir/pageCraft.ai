@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PageCraft AI — Turn your business into a website</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --purple: #7c3aed;
+    --purple-light: #8b5cf6;
+    --purple-dark: #5b21b6;
+    --bg: #0a0a0f;
+    --surface: rgba(255,255,255,0.04);
+    --border: rgba(255,255,255,0.08);
+    --text: #fff;
+    --muted: #9ca3af;
+    --faint: #4b5563;
+  }
+  body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; overflow-x: hidden; }
+  .blob { position: fixed; border-radius: 50%; filter: blur(100px); pointer-events: none; z-index: 0; }
+  .blob-1 { top: -20%; left: -10%; width: 600px; height: 600px; background: rgba(124,58,237,0.12); }
+  .blob-2 { bottom: -20%; right: -10%; width: 500px; height: 500px; background: rgba(79,70,229,0.10); }
+  nav { position: relative; z-index: 10; display: flex; align-items: center; justify-content: space-between; padding: 20px 24px; max-width: 1100px; margin: 0 auto; }
+  .logo { display: flex; align-items: center; gap: 8px; text-decoration: none; }
+  .logo-icon { width: 32px; height: 32px; border-radius: 8px; background: linear-gradient(135deg, #8b5cf6, #6d28d9); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; }
+  .logo-text { font-weight: 600; color: #fff; font-size: 15px; }
+  .badge { font-size: 11px; color: var(--muted); background: rgba(255,255,255,0.05); border: 1px solid var(--border); padding: 4px 12px; border-radius: 999px; }
+  main { position: relative; z-index: 10; max-width: 860px; margin: 0 auto; padding: 60px 24px 40px; text-align: center; }
+  .pill { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.05); border: 1px solid var(--border); border-radius: 999px; padding: 6px 16px; font-size: 12px; color: var(--muted); margin-bottom: 32px; }
+  .dot { width: 8px; height: 8px; background: #4ade80; border-radius: 50%; animation: pulse 2s ease-in-out infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.5} }
+  h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.4rem, 6vw, 4.5rem); font-weight: 800; line-height: 1.1; margin-bottom: 20px; }
+  .gradient-text { background: linear-gradient(135deg, #a78bfa, #818cf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .subtitle { color: var(--muted); font-size: clamp(15px, 2vw, 18px); max-width: 540px; margin: 0 auto 50px; line-height: 1.7; }
+  .card { background: rgba(255,255,255,0.035); border: 1px solid var(--border); border-radius: 20px; padding: 32px; max-width: 620px; margin: 0 auto; }
+  .field { margin-bottom: 16px; text-align: left; }
+  label { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--faint); margin-bottom: 8px; }
+  input[type="text"] { width: 100%; background: rgba(255,255,255,0.05); border: 1px solid var(--border); border-radius: 12px; padding: 12px 16px; color: #fff; font-size: 14px; font-family: 'Inter', sans-serif; outline: none; transition: border-color 0.2s; }
+  input[type="text"]:focus { border-color: var(--purple-light); }
+  input[type="text"]::placeholder { color: var(--faint); }
+  .btn-generate { width: 100%; background: linear-gradient(135deg, var(--purple), var(--purple-dark)); color: #fff; font-size: 15px; font-weight: 600; font-family: 'Inter', sans-serif; border: none; border-radius: 12px; padding: 14px; cursor: pointer; transition: all 0.2s; margin-top: 8px; box-shadow: 0 0 30px rgba(124,58,237,0.3); }
+  .btn-generate:hover { transform: translateY(-1px); box-shadow: 0 0 40px rgba(124,58,237,0.5); }
+  .btn-generate:active { transform: translateY(0) scale(0.99); }
+  .error { color: #f87171; font-size: 13px; margin-bottom: 12px; text-align: left; }
+  .examples { margin-top: 20px; }
+  .examples p { font-size: 12px; color: var(--faint); margin-bottom: 10px; }
+  .example-chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+  .chip { font-size: 12px; background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: 999px; padding: 6px 14px; color: var(--muted); cursor: pointer; transition: all 0.15s; }
+  .chip:hover { background: rgba(255,255,255,0.08); color: #fff; }
+  .loading { padding: 32px 0; }
+  .spinner { width: 56px; height: 56px; margin: 0 auto 20px; position: relative; }
+  .ring { position: absolute; inset: 0; border-radius: 50%; border: 2px solid transparent; }
+  .ring-1 { border-top-color: var(--purple-light); animation: spin 1.2s linear infinite; }
+  .ring-2 { inset: 6px; border-top-color: #818cf8; animation: spin 1.8s linear infinite reverse; }
+  .ring-dot { position: absolute; inset: 18px; border-radius: 50%; background: rgba(124,58,237,0.2); display: flex; align-items: center; justify-content: center; font-size: 16px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .step-text { font-size: 15px; font-weight: 500; color: #fff; margin-bottom: 6px; }
+  .step-sub { font-size: 13px; color: var(--muted); }
+  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; max-width: 700px; margin: 48px auto 0; }
+  .feature { background: rgba(255,255,255,0.025); border: 1px solid var(--border); border-radius: 14px; padding: 20px; text-align: left; }
+  .feature-icon { font-size: 22px; margin-bottom: 10px; }
+  .feature-title { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+  .feature-desc { font-size: 12px; color: var(--muted); line-height: 1.5; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+
+<nav>
+  <a href="/" class="logo">
+    <div class="logo-icon">P</div>
+    <span class="logo-text">PageCraft AI</span>
+  </a>
+  <span class="badge">✦ Hackathon demo</span>
+</nav>
+
+<main>
+  <div class="pill"><div class="dot"></div> AI-powered · No code · Live in seconds</div>
+
+  <h1>Your business deserves<br><span class="gradient-text">a real website.</span></h1>
+  <p class="subtitle">Tell us about your business. PageCraft AI generates a complete, beautiful, SEO-ready website in under 10 seconds — no templates, no coding.</p>
+
+  <div class="card" id="generator">
+    <div id="form-view">
+      <div class="field">
+        <label>Business name</label>
+        <input type="text" id="business-name" placeholder="e.g. Dhaka Street Kitchen" autocomplete="off">
+      </div>
+      <div class="field">
+        <label>What does your business do?</label>
+        <input type="text" id="business-niche" placeholder="e.g. Bangladeshi street food restaurant in Dhaka" autocomplete="off">
+      </div>
+      <p class="error hidden" id="error-msg"></p>
+      <button class="btn-generate" id="generate-btn">Generate my website →</button>
+      <div class="examples">
+        <p>Try an example:</p>
+        <div class="example-chips">
+          <span class="chip" data-name="Dhaka Street Kitchen" data-niche="Bangladeshi street food restaurant in Dhaka">🍜 Dhaka Street Kitchen</span>
+          <span class="chip" data-name="Bloom & Petal Studio" data-niche="Boutique florist and event decoration service">🌸 Bloom & Petal</span>
+          <span class="chip" data-name="TechFix Dhaka" data-niche="Laptop and mobile phone repair shop in Dhaka">💻 TechFix Dhaka</span>
+          <span class="chip" data-name="Rafi Law Associates" data-niche="Corporate and family law firm in Bangladesh">⚖️ Rafi Law</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="loading-view" class="loading hidden">
+      <div class="spinner">
+        <div class="ring ring-1"></div>
+        <div class="ring ring-2"></div>
+        <div class="ring-dot">✦</div>
+      </div>
+      <p class="step-text" id="step-text">Analyzing your business...</p>
+      <p class="step-sub">Building your site from scratch with AI</p>
+    </div>
+  </div>
+
+  <div class="features">
+    <div class="feature"><div class="feature-icon">⚡</div><div class="feature-title">Under 10 seconds</div><div class="feature-desc">Full website generated while you blink</div></div>
+    <div class="feature"><div class="feature-icon">🎨</div><div class="feature-title">Unique every time</div><div class="feature-desc">Custom colors, copy, and layout for your brand</div></div>
+    <div class="feature"><div class="feature-icon">🔗</div><div class="feature-title">Shareable instantly</div><div class="feature-desc">Live URL to share or present on the spot</div></div>
+  </div>
+</main>
+
+<script>
+const steps = ['Analyzing your business...', 'Generating copy & structure...', 'Designing your website...', 'Almost ready...'];
+let stepIdx = 0, stepTimer;
+
+document.querySelectorAll('.chip').forEach(chip => {
+  chip.addEventListener('click', () => {
+    document.getElementById('business-name').value = chip.dataset.name;
+    document.getElementById('business-niche').value = chip.dataset.niche;
+    document.getElementById('error-msg').classList.add('hidden');
+  });
+});
+
+document.getElementById('generate-btn').addEventListener('click', generate);
+document.getElementById('business-niche').addEventListener('keydown', e => { if (e.key === 'Enter') generate(); });
+document.getElementById('business-name').addEventListener('keydown', e => { if (e.key === 'Enter') generate(); });
+
+async function generate() {
+  const name = document.getElementById('business-name').value.trim();
+  const niche = document.getElementById('business-niche').value.trim();
+  const errEl = document.getElementById('error-msg');
+
+  if (!name || !niche) {
+    errEl.textContent = 'Please fill in both fields.';
+    errEl.classList.remove('hidden');
+    return;
+  }
+  errEl.classList.add('hidden');
+
+  document.getElementById('form-view').classList.add('hidden');
+  document.getElementById('loading-view').classList.remove('hidden');
+
+  stepIdx = 0;
+  document.getElementById('step-text').textContent = steps[0];
+  stepTimer = setInterval(() => {
+    stepIdx = Math.min(stepIdx + 1, steps.length - 1);
+    document.getElementById('step-text').textContent = steps[stepIdx];
+  }, 1400);
+
+  try {
+    const res = await fetch('/api/generate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ businessName: name, businessNiche: niche })
+    });
+    const data = await res.json();
+    clearInterval(stepTimer);
+    if (!res.ok) throw new Error(data.error || 'Generation failed');
+    window.location.href = `/site/${data.id}`;
+  } catch (e) {
+    clearInterval(stepTimer);
+    document.getElementById('form-view').classList.remove('hidden');
+    document.getElementById('loading-view').classList.add('hidden');
+    errEl.textContent = e.message || 'Something went wrong. Please try again.';
+    errEl.classList.remove('hidden');
+  }
+}
+</script>
+</body>
+</html>
